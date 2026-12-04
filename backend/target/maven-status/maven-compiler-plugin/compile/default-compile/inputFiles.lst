@@ -2,6 +2,8 @@ D:\Leave_Form_Project\First_Project_Working\backend\src\main\java\com\company\le
 D:\Leave_Form_Project\First_Project_Working\backend\src\main\java\com\company\leavetracker\controller\LeaveRequestController.java
 D:\Leave_Form_Project\First_Project_Working\backend\src\main\java\com\company\leavetracker\dto\request\CreateLeaveRequestDto.java
 D:\Leave_Form_Project\First_Project_Working\backend\src\main\java\com\company\leavetracker\dto\response\LeaveRequestResponseDto.java
+D:\Leave_Form_Project\First_Project_Working\backend\src\main\java\com\company\leavetracker\exception\ErrorResponse.java
+D:\Leave_Form_Project\First_Project_Working\backend\src\main\java\com\company\leavetracker\exception\GlobalExceptionHandler.java
 D:\Leave_Form_Project\First_Project_Working\backend\src\main\java\com\company\leavetracker\exception\InvalidDateRangeException.java
 D:\Leave_Form_Project\First_Project_Working\backend\src\main\java\com\company\leavetracker\exception\InvalidStatusTransitionException.java
 D:\Leave_Form_Project\First_Project_Working\backend\src\main\java\com\company\leavetracker\exception\ResourceNotFoundException.java

@@ -59,6 +59,7 @@ public class LeaveRequestService {
     }
 
     // TODO (4 of 5): approve(Long id)
+    @Transactional
     public LeaveRequestResponseDto approve(Long id) {
         LeaveRequest leaveRequest = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Leave request not found with id: " + id));
@@ -71,6 +72,7 @@ public class LeaveRequestService {
     }
 
     // TODO (5 of 5): reject(Long id)
+    @Transactional
     public LeaveRequestResponseDto reject(Long id) {
         LeaveRequest leaveRequest = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Leave request not found with id: " + id));
