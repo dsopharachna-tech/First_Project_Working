@@ -1,0 +1,117 @@
+{
+  "app": {
+    "title": "Leave Tracker",
+    "nav": {
+      "list": "Leave requests",
+      "new": "New request"
+    },
+    "language": "Language",
+    "mainNavigation": "Main navigation"
+  },
+  "leave": {
+    "filters": {
+      "all": "All",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "list": {
+      "crumb": "Leave",
+      "title": "Leave Requests",
+      "newRequest": "New Request",
+      "searchLabel": "Search by employee name",
+      "searchPlaceholder": "Search by employee name",
+      "clear": "Clear",
+      "employee": "Employee",
+      "leaveType": "Leave Type",
+      "dateRange": "Date Range",
+      "reason": "Reason",
+      "status": "Status",
+      "actions": "Actions",
+      "approve": "Approve",
+      "reject": "Reject",
+      "processing": "Processing...",
+      "loading": "Loading leave requests...",
+      "error": "Something went wrong. Please try again.",
+      "retry": "Retry",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {current} of {total}",
+      "pagination": "Pagination",
+      "filterLabel": "Filter leave requests",
+      "dismiss": "Dismiss notification",
+      "noResults": "No leave requests found for \"{query}\".",
+      "emptyAll": "No leave requests found.",
+      "emptyPending": "No pending leave requests.",
+      "emptyApproved": "No approved leave requests.",
+      "emptyRejected": "No rejected leave requests.",
+      "emptyCta": "Submit the first request",
+      "rejectTitle": "Reject leave request?",
+      "rejectConfirm": "Are you sure you want to reject the leave request from {name}?",
+      "cancel": "Cancel",
+      "toastApproved": "Leave request approved.",
+      "toastRejected": "Leave request rejected.",
+      "toastCreated": "Leave request created successfully.",
+      "toastAlreadyProcessed": "This request has already been processed.",
+      "toastError": "Something went wrong. Please try again."
+    },
+    "form": {
+      "crumbList": "Leave requests",
+      "crumbNew": "New",
+      "title": "Submit a leave request",
+      "employeeName": "Employee name",
+      "leaveType": "Leave type",
+      "selectType": "Select a type",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "reason": "Reason",
+      "cancel": "Cancel",
+      "submit": "Submit request",
+      "submitting": "Submitting…",
+      "errors": {
+        "employeeName": "Enter the employee’s name.",
+        "leaveType": "Choose a leave type.",
+        "startDate": "Choose a start date.",
+        "endDate": "Choose an end date.",
+        "endBeforeStart": "End date must be on or after the start date.",
+        "reason": "Add a reason for the leave.",
+        "reasonMax": "Keep the reason under {max} characters.",
+        "fixFields": "Fix the highlighted fields and try again.",
+        "submitFailed": "Could not submit the request. Try again."
+      }
+    },
+    "detail": {
+      "crumbList": "Leave requests",
+      "crumbDetail": "Details",
+      "title": "Leave request",
+      "employeeName": "Employee",
+      "leaveType": "Leave type",
+      "dateRange": "Date range",
+      "reason": "Reason",
+      "status": "Status",
+      "createdAt": "Submitted",
+      "updatedAt": "Last updated",
+      "back": "Back to requests",
+      "approve": "Approve",
+      "reject": "Reject",
+      "processing": "Processing...",
+      "loading": "Loading leave request...",
+      "error": "Could not load this leave request.",
+      "retry": "Retry",
+      "toastApproved": "Leave request approved.",
+      "toastRejected": "Leave request rejected.",
+      "toastAlreadyProcessed": "This request has already been processed.",
+      "toastError": "Something went wrong. Please try again."
+    }
+  },
+  "leaveType": {
+    "ANNUAL": "Annual",
+    "SICK": "Sick",
+    "PERSONAL": "Personal"
+  },
+  "leaveStatus": {
+    "PENDING": "Pending",
+    "APPROVED": "Approved",
+    "REJECTED": "Rejected"
+  }
+}

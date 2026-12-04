@@ -1,0 +1,117 @@
+{
+  "app": {
+    "title": "휴가 관리",
+    "nav": {
+      "list": "휴가 신청",
+      "new": "새 신청"
+    },
+    "language": "언어",
+    "mainNavigation": "주요 메뉴"
+  },
+  "leave": {
+    "filters": {
+      "all": "전체",
+      "pending": "대기 중",
+      "approved": "승인됨",
+      "rejected": "반려됨"
+    },
+    "list": {
+      "crumb": "휴가",
+      "title": "휴가 신청",
+      "newRequest": "새 신청",
+      "searchLabel": "직원 이름으로 검색",
+      "searchPlaceholder": "직원 이름으로 검색",
+      "clear": "지우기",
+      "employee": "직원",
+      "leaveType": "휴가 유형",
+      "dateRange": "기간",
+      "reason": "사유",
+      "status": "상태",
+      "actions": "작업",
+      "approve": "승인",
+      "reject": "반려",
+      "processing": "처리 중...",
+      "loading": "휴가 신청을 불러오는 중...",
+      "error": "문제가 발생했습니다. 다시 시도해 주세요.",
+      "retry": "다시 시도",
+      "previous": "이전",
+      "next": "다음",
+      "page": "{current} / {total} 페이지",
+      "pagination": "페이지 이동",
+      "filterLabel": "휴가 신청 필터",
+      "dismiss": "알림 닫기",
+      "noResults": "\"{query}\"에 대한 휴가 신청이 없습니다.",
+      "emptyAll": "휴가 신청이 없습니다.",
+      "emptyPending": "대기 중인 휴가 신청이 없습니다.",
+      "emptyApproved": "승인된 휴가 신청이 없습니다.",
+      "emptyRejected": "반려된 휴가 신청이 없습니다.",
+      "emptyCta": "첫 신청을 제출하세요",
+      "rejectTitle": "휴가 신청을 반려하시겠습니까?",
+      "rejectConfirm": "{name}님의 휴가 신청을 반려하시겠습니까?",
+      "cancel": "취소",
+      "toastApproved": "휴가 신청이 승인되었습니다.",
+      "toastRejected": "휴가 신청이 반려되었습니다.",
+      "toastCreated": "휴가 신청이 등록되었습니다.",
+      "toastAlreadyProcessed": "이미 처리된 신청입니다.",
+      "toastError": "문제가 발생했습니다. 다시 시도해 주세요."
+    },
+    "form": {
+      "crumbList": "휴가 신청",
+      "crumbNew": "새 신청",
+      "title": "휴가 신청서 제출",
+      "employeeName": "직원 이름",
+      "leaveType": "휴가 유형",
+      "selectType": "유형 선택",
+      "startDate": "시작일",
+      "endDate": "종료일",
+      "reason": "사유",
+      "cancel": "취소",
+      "submit": "신청 제출",
+      "submitting": "제출 중…",
+      "errors": {
+        "employeeName": "직원 이름을 입력하세요.",
+        "leaveType": "휴가 유형을 선택하세요.",
+        "startDate": "시작일을 선택하세요.",
+        "endDate": "종료일을 선택하세요.",
+        "endBeforeStart": "종료일은 시작일과 같거나 이후여야 합니다.",
+        "reason": "휴가 사유를 입력하세요.",
+        "reasonMax": "사유는 {max}자 이내로 작성하세요.",
+        "fixFields": "표시된 항목을 수정한 후 다시 시도하세요.",
+        "submitFailed": "신청을 제출할 수 없습니다. 다시 시도하세요."
+      }
+    },
+    "detail": {
+      "crumbList": "휴가 신청",
+      "crumbDetail": "상세",
+      "title": "휴가 신청",
+      "employeeName": "직원",
+      "leaveType": "휴가 유형",
+      "dateRange": "기간",
+      "reason": "사유",
+      "status": "상태",
+      "createdAt": "제출일",
+      "updatedAt": "최근 수정일",
+      "back": "신청 목록으로",
+      "approve": "승인",
+      "reject": "반려",
+      "processing": "처리 중...",
+      "loading": "휴가 신청을 불러오는 중...",
+      "error": "이 휴가 신청을 불러올 수 없습니다.",
+      "retry": "다시 시도",
+      "toastApproved": "휴가 신청이 승인되었습니다.",
+      "toastRejected": "휴가 신청이 반려되었습니다.",
+      "toastAlreadyProcessed": "이미 처리된 신청입니다.",
+      "toastError": "문제가 발생했습니다. 다시 시도해 주세요."
+    }
+  },
+  "leaveType": {
+    "ANNUAL": "연차",
+    "SICK": "병가",
+    "PERSONAL": "개인 휴가"
+  },
+  "leaveStatus": {
+    "PENDING": "대기 중",
+    "APPROVED": "승인됨",
+    "REJECTED": "반려됨"
+  }
+}
