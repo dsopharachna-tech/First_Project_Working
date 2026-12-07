@@ -222,12 +222,13 @@ function onCancel() {
 
 <style scoped>
 .leave-form {
-  --ink: #1d2320;
-  --muted: #6b716d;
-  --paper: #fbfaf7;
-  --rule: #d9d6cc;
-  --accent: #2f5d50;
-  --danger: #9b2c2c;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --paper: #ffffff;
+  --rule: #e5e7eb;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --danger: #991b1b;
 
   max-width: 680px;
   margin: 0 auto;
@@ -238,7 +239,7 @@ function onCancel() {
 }
 
 .page-head {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .crumb {
@@ -249,20 +250,26 @@ function onCancel() {
 
 .crumb a {
   color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.crumb a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 h1 {
   margin: 0;
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
-  font-size: 1.9rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .card {
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: 6px;
+  border-radius: 12px;
   padding: 1.5rem;
 }
 
@@ -292,7 +299,7 @@ textarea {
   font: inherit;
   padding: 0.55rem 0.65rem;
   border: 1px solid var(--rule);
-  border-radius: 4px;
+  border-radius: 8px;
   background: #fff;
   color: var(--ink);
 }
@@ -307,8 +314,9 @@ select:focus-visible,
 textarea:focus-visible,
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid #bfdbfe;
   outline-offset: 2px;
+  border-color: var(--accent);
 }
 
 .field.invalid input,
@@ -353,34 +361,34 @@ a:focus-visible {
 .btn-ghost {
   font: inherit;
   padding: 0.55rem 1.1rem;
-  border-radius: 4px;
+  border-radius: 7px;
   cursor: pointer;
 }
 
 .btn-primary {
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: #fff;
-  font-weight: 500;
+  color: var(--accent-ink);
+  font-weight: 700;
 }
 
 .btn-ghost {
-  border: 1px solid var(--rule);
+  border: 1px solid #d1d5db;
   background: #fff;
-  color: var(--ink);
+  color: #4b5563;
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
 .form-error {
   margin: 0 0 1rem;
   padding: 0.7rem 1rem;
-  border-radius: 4px;
-  background: #f5dede;
-  color: var(--danger);
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 @media (max-width: 560px) {
