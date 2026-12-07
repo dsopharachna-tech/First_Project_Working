@@ -2,15 +2,18 @@
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
+import { useI18n } from 'vue-i18n'
 import { useLeaveRequestStore } from '../../../stores/leaveRequestStore'
 import {
   LEAVE_STATUS_LABEL_KEYS,
   LEAVE_TYPE_LABEL_KEYS,
 } from '../../../shared/constants/leave-request'
+import { getLeaveRequest, isConflictError } from '../../../shared/services/leave-request.service'
 
 const route = useRoute()
 const router = useRouter()
 const store = useLeaveRequestStore()
+const { locale, t } = useI18n()
 const { requests, loading, error, totalPages } = storeToRefs(store)
 
 const PAGE_SIZE = 10
@@ -26,6 +29,11 @@ const page = ref(1)
 const actionError = ref('')
 const pendingIds = ref(new Set())
 const banner = ref(route.query.created ? 'leave.list.toastCreated' : '')
+
+// Detail panel state (keeps the "detail" flow inside the list screen)
+const selected = ref(null)
+const detailLoading = ref(false)
+const detailError = ref('')
 
 const isFirstPage = computed(() => page.value <= 1)
 const isLastPage = computed(() => page.value >= (totalPages.value || 1))
@@ -62,10 +70,12 @@ async function decide(item, nextStatus) {
   actionError.value = ''
   pendingIds.value = new Set([...pendingIds.value, item.id])
   try {
-    await store.updateStatus(item.id, nextStatus)
+    const updated = await store.updateStatus(item.id, nextStatus)
+    if (selected.value?.id === updated.id) selected.value = updated
     load()
-  } catch {
-    actionError.value = 'leave.list.toastError'
+  } catch (err) {
+    actionError.value = isConflictError(err) ? 'leave.list.toastAlreadyProcessed' : 'leave.list.toastError'
+    if (isConflictError(err)) await refreshSelected(item.id)
   } finally {
     const next = new Set(pendingIds.value)
     next.delete(item.id)
@@ -78,7 +88,46 @@ function isBusy(id) {
 }
 
 function formatRange(item) {
-  return `${item.startDate} – ${item.endDate}`
+  return `${item.startDate} - ${item.endDate}`
+}
+
+function formatDate(value) {
+  if (!value) return '-'
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString(locale.value)
+}
+
+function formatDateTime(value) {
+  if (!value) return '-'
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleString(locale.value)
+}
+
+async function refreshSelected(id) {
+  if (!selected.value || selected.value.id !== id) return
+  try {
+    selected.value = await getLeaveRequest(id)
+  } catch {
+    /* keep current detail */
+  }
+}
+
+async function openDetail(item) {
+  detailError.value = ''
+  detailLoading.value = true
+  selected.value = { ...item }
+  try {
+    selected.value = await getLeaveRequest(item.id)
+  } catch (err) {
+    detailError.value = err?.message || t('leave.detail.error')
+  } finally {
+    detailLoading.value = false
+  }
+}
+
+function closeDetail() {
+  selected.value = null
+  detailError.value = ''
 }
 
 watch([status, page], load)
@@ -145,7 +194,15 @@ onMounted(() => {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="item in requests" :key="item.id">
+          <tr
+            v-for="item in requests"
+            :key="item.id"
+            class="row"
+            :class="{ 'row-selected': selected?.id === item.id }"
+            tabindex="0"
+            @click="openDetail(item)"
+            @keydown.enter="openDetail(item)"
+          >
             <td class="strong">{{ item.employeeName }}</td>
             <td>{{ $t(LEAVE_TYPE_LABEL_KEYS[item.leaveType] || item.leaveType) }}</td>
             <td class="nowrap">{{ formatRange(item) }}</td>
@@ -161,7 +218,7 @@ onMounted(() => {
                   type="button"
                   class="btn-approve"
                   :disabled="isBusy(item.id)"
-                  @click="decide(item, 'APPROVED')"
+                  @click.stop="decide(item, 'APPROVED')"
                 >
                   {{ isBusy(item.id) ? $t('leave.list.processing') : $t('leave.list.approve') }}
                 </button>
@@ -169,7 +226,7 @@ onMounted(() => {
                   type="button"
                   class="btn-reject"
                   :disabled="isBusy(item.id)"
-                  @click="decide(item, 'REJECTED')"
+                  @click.stop="decide(item, 'REJECTED')"
                 >
                   {{ isBusy(item.id) ? $t('leave.list.processing') : $t('leave.list.reject') }}
                 </button>
@@ -195,6 +252,72 @@ onMounted(() => {
         {{ $t('leave.list.next') }}
       </button>
     </footer>
+
+    <section v-if="selected" class="detail-panel" aria-live="polite">
+      <header class="detail-head">
+        <div>
+          <p class="crumb">{{ $t('leave.detail.crumbDetail') }}</p>
+          <h2 class="detail-title">{{ $t('leave.detail.title') }}</h2>
+        </div>
+        <button type="button" class="btn-ghost" @click="closeDetail">
+          {{ $t('leave.detail.back') }}
+        </button>
+      </header>
+
+      <p v-if="detailLoading" class="state">{{ $t('leave.detail.loading') }}</p>
+      <p v-else-if="detailError" class="state state-error">{{ detailError }}</p>
+
+      <div v-else class="detail-body">
+        <div class="detail-top">
+          <p class="detail-name">{{ selected.employeeName }}</p>
+          <span class="badge" :class="selected.status.toLowerCase()">
+            {{ $t(LEAVE_STATUS_LABEL_KEYS[selected.status] || selected.status) }}
+          </span>
+        </div>
+
+        <dl class="detail-grid">
+          <div>
+            <dt>{{ $t('leave.detail.leaveType') }}</dt>
+            <dd>{{ $t(LEAVE_TYPE_LABEL_KEYS[selected.leaveType] || selected.leaveType) }}</dd>
+          </div>
+          <div>
+            <dt>{{ $t('leave.detail.dateRange') }}</dt>
+            <dd>{{ formatRange(selected) }}</dd>
+          </div>
+          <div>
+            <dt>{{ $t('leave.detail.createdAt') }}</dt>
+            <dd>{{ formatDateTime(selected.createdAt) }}</dd>
+          </div>
+          <div>
+            <dt>{{ $t('leave.detail.updatedAt') }}</dt>
+            <dd>{{ formatDateTime(selected.updatedAt) }}</dd>
+          </div>
+          <div class="detail-full">
+            <dt>{{ $t('leave.detail.reason') }}</dt>
+            <dd class="detail-reason">{{ selected.reason }}</dd>
+          </div>
+        </dl>
+
+        <div v-if="selected.status === 'PENDING'" class="detail-actions">
+          <button
+            type="button"
+            class="btn-reject"
+            :disabled="isBusy(selected.id)"
+            @click="decide(selected, 'REJECTED')"
+          >
+            {{ isBusy(selected.id) ? $t('leave.list.processing') : $t('leave.list.reject') }}
+          </button>
+          <button
+            type="button"
+            class="btn-approve"
+            :disabled="isBusy(selected.id)"
+            @click="decide(selected, 'APPROVED')"
+          >
+            {{ isBusy(selected.id) ? $t('leave.list.processing') : $t('leave.list.approve') }}
+          </button>
+        </div>
+      </div>
+    </section>
   </section>
 </template>
 
@@ -418,6 +541,91 @@ button:disabled {
 .page-count {
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.row {
+  cursor: pointer;
+}
+
+.row:hover {
+  background: #f3f1ea;
+}
+
+.row-selected td {
+  background: #eef4f1;
+}
+
+.detail-panel {
+  margin-top: 1.25rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.25rem 1rem;
+}
+
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.detail-title {
+  margin: 0;
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.detail-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.detail-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+  margin: 0;
+}
+
+.detail-grid dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.detail-grid dd {
+  margin: 0.2rem 0 0;
+}
+
+.detail-full {
+  grid-column: 1 / -1;
+}
+
+.detail-reason {
+  white-space: pre-wrap;
+}
+
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
 }
 
 .sr-only {
