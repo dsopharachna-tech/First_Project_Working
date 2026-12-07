@@ -84,3 +84,19 @@ public class LeaveRequestService {
         return LeaveRequestResponseDto.from(leaveRequest);
     }
 }
+
+
+// day6 task
+public Page<LeaveRequestResponseDto> search(String employeeName, LeaveStatus status, Pageable pageable) {
+    Page<LeaveRequest> page;
+    if (status != null && employeeName != null && !employeeName.isEmpty()) {
+        page = repository.findByStatusAndEmployeeNameContainingIgnoreCase(status, employeeName, pageable);
+    } else if (status != null) {
+        page = repository.findByStatus(status, pageable);
+    } else if (employeeName != null && !employeeName.isEmpty()) {
+        page = repository.findByEmployeeNameContainingIgnoreCase(employeeName, pageable);
+    } else {
+        page = repository.findAll(pageable);
+    }
+    return page.map(LeaveRequestResponseDto::from);
+}

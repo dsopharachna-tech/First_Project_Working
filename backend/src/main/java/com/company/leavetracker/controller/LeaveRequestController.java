@@ -59,3 +59,13 @@ public class LeaveRequestController {
         return service.reject(id);
     }   
 }
+
+@GetMapping
+    public Page<LeaveRequestResponseDto> search(
+            @RequestParam(required = false) LeaveStatus status,
+            @RequestParam(required = false) String employeeName,
+            @PageableDefault(size = 10) Pageable pageable
+    ) {
+        return service.search(status, employeeName, pageable);
+    }
+

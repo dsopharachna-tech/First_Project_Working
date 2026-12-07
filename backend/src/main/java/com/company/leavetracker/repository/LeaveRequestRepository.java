@@ -10,3 +10,6 @@ public interface LeaveRequestRepository extends JpaRepository<LeaveRequest, Long
 
     Page<LeaveRequest> findByStatus(LeaveStatus status, Pageable pageable);
 }
+
+Page<LeaveRequest> findByEmployeeNameContainingIgnoreCase(String employeeName, Pageable pageable);
+Page<LeaveRequest> findByStatusAndEmployeeNameContainingIgnoreCase(LeaveStatus status, String employeeName, Pageable pageable);
