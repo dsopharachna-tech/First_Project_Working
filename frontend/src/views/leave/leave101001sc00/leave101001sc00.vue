@@ -727,8 +727,17 @@ button:disabled {
   cursor: pointer;
 }
 
+.row-pending {
+  background: #f3f4f6;
+  font-weight: 600;
+}
+
 .row:hover {
   background: #f9fafb;
+}
+
+.row-pending:hover {
+  background: #e5e7eb;
 }
 
 .detail-panel {
