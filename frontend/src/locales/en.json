@@ -96,13 +96,23 @@
       "reject": "Reject",
       "processing": "Processing...",
       "loading": "Loading leave request...",
-      "error": "Could not load this leave request.",
+      "error": "Could not load this request.",
       "retry": "Retry",
       "toastApproved": "Leave request approved.",
       "toastRejected": "Leave request rejected.",
       "toastAlreadyProcessed": "This request has already been processed.",
       "toastError": "Something went wrong. Please try again."
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "The page you are looking for does not exist.",
+    "requestTitle": "Leave request not found",
+    "requestTitleWithId": "Leave request #{id} not found",
+    "requestMessage": "This leave request does not exist or may have been deleted.",
+    "invalidTitle": "Not found",
+    "invalidMessage": "This leave request ID is not valid.",
+    "back": "Back to leave requests"
   },
   "leaveType": {
     "ANNUAL": "Annual",

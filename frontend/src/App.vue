@@ -1,6 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import { RouterLink, RouterView } from 'vue-router'
+import AppIcon from './components/AppIcon.vue'
 import { SUPPORTED_LOCALES, setLocale } from './i18n'
 
 const { locale } = useI18n()
@@ -19,8 +20,14 @@ function onLocaleChange(event) {
       </div>
       <div class="app-nav">
         <nav class="app-nav__links" :aria-label="$t('app.mainNavigation')">
-          <RouterLink to="/leave/leave-list" class="nav-link">{{ $t('app.nav.list') }}</RouterLink>
-          <RouterLink to="/leave/new" class="nav-link nav-cta">{{ $t('app.nav.new') }}</RouterLink>
+          <RouterLink to="/leave/leave-list" class="nav-link">
+            <AppIcon name="list" :size="16" />
+            <span>{{ $t('app.nav.list') }}</span>
+          </RouterLink>
+          <RouterLink to="/leave/new" class="nav-link nav-cta">
+            <AppIcon name="plus" :size="16" />
+            <span>{{ $t('app.nav.new') }}</span>
+          </RouterLink>
         </nav>
         <label class="lang">
           <span class="sr-only">{{ $t('app.language') }}</span>
@@ -118,6 +125,9 @@ function onLocaleChange(event) {
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--muted);
   text-decoration: none;
   font-weight: 500;

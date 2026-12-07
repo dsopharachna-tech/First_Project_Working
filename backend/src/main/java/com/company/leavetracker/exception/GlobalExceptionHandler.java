@@ -29,6 +29,24 @@ public class GlobalExceptionHandler {
         return new ErrorResponse("Malformed JSON request", Map.of("error", ex.getMessage()));
     }
 
+    @ExceptionHandler(ResourceNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleResourceNotFoundException(ResourceNotFoundException ex) {
+        return new ErrorResponse(ex.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(InvalidStatusTransitionException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleInvalidStatusTransitionException(InvalidStatusTransitionException ex) {
+        return new ErrorResponse(ex.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(InvalidDateRangeException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleInvalidDateRangeException(InvalidDateRangeException ex) {
+        return new ErrorResponse(ex.getMessage(), Map.of());
+    }
+
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ErrorResponse handleAllUncaughtException(Exception ex) {
