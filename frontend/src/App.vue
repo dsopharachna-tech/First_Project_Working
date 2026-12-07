@@ -48,13 +48,13 @@ function onLocaleChange(event) {
 
 <style scoped>
 .app-shell {
-  --ink: #1d2320;
-  --muted: #6b716d;
-  --rule: #e4e1d9;
-  --accent: #2f5d50;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --rule: #e5e7eb;
+  --accent: #2563eb;
 
   min-height: 100vh;
-  background: #f5f3ee;
+  background: #f3f4f6;
   color: var(--ink);
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -86,9 +86,8 @@ function onLocaleChange(event) {
 
 .brand h1 {
   margin: 0;
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .app-nav {
@@ -105,9 +104,9 @@ function onLocaleChange(event) {
 
 .lang select {
   font: inherit;
-  padding: 0.35rem 0.5rem;
+  padding: 0.4rem 0.6rem;
   border: 1px solid var(--rule);
-  border-radius: 4px;
+  border-radius: 8px;
   background: #fff;
   color: var(--ink);
 }
@@ -130,7 +129,7 @@ function onLocaleChange(event) {
   gap: 0.45rem;
   color: var(--muted);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   padding: 0.3rem 0;
   border-bottom: 2px solid transparent;
 }
@@ -140,16 +139,17 @@ function onLocaleChange(event) {
 }
 
 .nav-link.router-link-active {
-  color: var(--ink);
+  color: var(--accent);
   border-bottom-color: var(--accent);
 }
 
 .nav-cta {
   color: #fff;
-  background: var(--accent);
-  padding: 0.45rem 0.9rem;
-  border-radius: 4px;
+  background: #2563eb;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
   border-bottom: none;
+  font-weight: 700;
 }
 
 .nav-cta:hover,

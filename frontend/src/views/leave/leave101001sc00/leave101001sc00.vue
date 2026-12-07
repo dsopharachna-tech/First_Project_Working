@@ -424,13 +424,13 @@ onMounted(() => {
 
 <style scoped>
 .leave-list {
-  --ink: #1d2320;
-  --muted: #6b716d;
-  --paper: #fbfaf7;
-  --rule: #e4e1d9;
-  --accent: #2f5d50;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --paper: #ffffff;
+  --rule: #e5e7eb;
+  --accent: #2563eb;
   --accent-ink: #ffffff;
-  --danger: #9b2c2c;
+  --danger: #991b1b;
 
   max-width: 1080px;
   margin: 0 auto;
@@ -456,10 +456,9 @@ onMounted(() => {
 
 h1 {
   margin: 0;
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
   font-size: 2rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .toolbar {
@@ -502,14 +501,14 @@ h1 {
   min-width: 260px;
   padding: 0.5rem 0.7rem 0.5rem 2.1rem;
   border: 1px solid var(--rule);
-  border-radius: 4px;
+  border-radius: 8px;
   background: #fff;
   color: var(--ink);
 }
 
 .search-input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 3px solid #bfdbfe;
+  border-color: var(--accent);
 }
 
 .btn-clear {
@@ -528,7 +527,7 @@ h1 {
 }
 
 .tab.active {
-  color: var(--ink);
+  color: var(--accent);
   border-bottom-color: var(--accent);
   font-weight: 600;
 }
@@ -541,9 +540,9 @@ a:focus-visible {
 }
 
 .panel {
-  background: var(--paper);
+  background: #fff;
   border: 1px solid var(--rule);
-  border-radius: 6px;
+  border-radius: 12px;
   overflow-x: auto;
 }
 
@@ -561,9 +560,11 @@ a:focus-visible {
 }
 
 .requests th {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
 
 .requests tbody tr:last-child td {
@@ -591,7 +592,7 @@ a:focus-visible {
 
 .reason {
   max-width: 280px;
-  color: #3d4541;
+  color: #4b5563;
 }
 
 .badge {
@@ -602,9 +603,9 @@ a:focus-visible {
   font-weight: 600;
 }
 
-.badge.pending { background: #f6ecd2; color: #6b4a0b; }
-.badge.approved { background: #dcebe5; color: #1f5042; }
-.badge.rejected { background: #f5dede; color: var(--danger); }
+.badge.pending { background: #fef3c7; color: #92400e; }
+.badge.approved { background: #dcfce7; color: #166534; }
+.badge.rejected { background: #fee2e2; color: #991b1b; }
 
 .actions {
   white-space: nowrap;
@@ -620,7 +621,7 @@ a:focus-visible {
 .btn-ghost,
 .btn-primary {
   font: inherit;
-  border-radius: 4px;
+  border-radius: 7px;
   padding: 0.4rem 0.85rem;
   cursor: pointer;
   text-decoration: none;
@@ -631,29 +632,31 @@ a:focus-visible {
 }
 
 .btn-approve {
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
+  border: 1px solid #16a34a;
+  background: #16a34a;
+  color: #fff;
+  font-weight: 600;
 }
 
 .btn-reject {
-  border: 1px solid #cfa3a3;
-  background: #fff;
-  color: var(--danger);
+  border: 1px solid #dc2626;
+  background: #dc2626;
+  color: #fff;
+  font-weight: 600;
 }
 
 .btn-ghost {
-  border: 1px solid var(--rule);
+  border: 1px solid #d1d5db;
   background: #fff;
-  color: var(--ink);
+  color: #4b5563;
 }
 
 .btn-primary {
-  border: 1px solid var(--accent);
-  background: var(--accent);
+  border: 1px solid #2563eb;
+  background: #2563eb;
   color: var(--accent-ink);
   padding: 0.55rem 1rem;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 button:disabled {
@@ -698,20 +701,20 @@ button:disabled {
   margin: 0 0 1rem;
   padding: 0.7rem 1rem;
   border-radius: 4px;
-  background: #dcebe5;
-  color: #1f5042;
+  background: #dcfce7;
+  color: #166534;
 }
 
 .banner-error {
-  background: #f5dede;
-  color: var(--danger);
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .pager {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
+  justify-content: center;
+  gap: 1rem;
   margin-top: 1rem;
 }
 
@@ -724,32 +727,15 @@ button:disabled {
   cursor: pointer;
 }
 
-/* Subtle highlight for requests still waiting on an Approve/Reject decision. */
-.row-pending {
-  background: #fbf4e3;
-}
-
-.row-pending td:first-child {
-  box-shadow: inset 3px 0 0 #d9b45b;
-}
-
 .row:hover {
-  background: #f3f1ea;
-}
-
-.row-pending:hover {
-  background: #f6ecd2;
-}
-
-.row-selected td {
-  background: #eef4f1;
+  background: #f9fafb;
 }
 
 .detail-panel {
   margin-top: 1.25rem;
-  background: var(--paper);
+  background: #fff;
   border: 1px solid var(--rule);
-  border-radius: 6px;
+  border-radius: 12px;
   padding: 1.25rem 1rem;
 }
 
