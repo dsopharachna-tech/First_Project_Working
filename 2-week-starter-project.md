@@ -144,7 +144,7 @@ CREATE TABLE leave_requests (
 
 ---
 
-## 6. Optional Stretch Goals (If Ahead of Schedule)/requests/:id`).
+## 6. Optional Stretch Goals (If Ahead of Schedule)/requests/:id`.
 
-- Add a `404` / Not Found page and detail view (`
+- Add a `404` / Not Found page and detail view`
 - Dockerize the Spring Boot backend and Vue frontend in `docker-compose.yml`.
