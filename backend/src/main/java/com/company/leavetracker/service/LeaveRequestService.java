@@ -54,8 +54,8 @@ public class LeaveRequestService {
         leaveRequest.setEndDate(dto.getEndDate());
         leaveRequest.setReason(dto.getReason());
         leaveRequest.setStatus(LeaveStatus.PENDING);
-        repository.save(leaveRequest);
-        return LeaveRequestResponseDto.from(leaveRequest);
+        LeaveRequest saved = repository.save(leaveRequest);
+        return LeaveRequestResponseDto.from(saved);
     }
 
     // TODO (4 of 5): approve(Long id)
@@ -83,20 +83,22 @@ public class LeaveRequestService {
         repository.save(leaveRequest);
         return LeaveRequestResponseDto.from(leaveRequest);
     }
-}
 
 
-// day6 task
-public Page<LeaveRequestResponseDto> search(String employeeName, LeaveStatus status, Pageable pageable) {
-    Page<LeaveRequest> page;
-    if (status != null && employeeName != null && !employeeName.isEmpty()) {
-        page = repository.findByStatusAndEmployeeNameContainingIgnoreCase(status, employeeName, pageable);
-    } else if (status != null) {
-        page = repository.findByStatus(status, pageable);
-    } else if (employeeName != null && !employeeName.isEmpty()) {
-        page = repository.findByEmployeeNameContainingIgnoreCase(employeeName, pageable);
-    } else {
-        page = repository.findAll(pageable);
+
+    // Day 6: list with optional status filter + employeeName search
+    public Page<LeaveRequestResponseDto> search(LeaveStatus status, String employeeName, Pageable pageable) {
+        boolean hasName = employeeName != null && !employeeName.isBlank();
+        Page<LeaveRequest> page;
+        if (status != null && hasName) {
+            page = repository.findByStatusAndEmployeeNameContainingIgnoreCase(status, employeeName.trim(), pageable);
+        } else if (status != null) {
+            page = repository.findByStatus(status, pageable);
+        } else if (hasName) {
+            page = repository.findByEmployeeNameContainingIgnoreCase(employeeName.trim(), pageable);
+        } else {
+            page = repository.findAll(pageable);
+        }
+        return page.map(LeaveRequestResponseDto::from);
     }
-    return page.map(LeaveRequestResponseDto::from);
 }

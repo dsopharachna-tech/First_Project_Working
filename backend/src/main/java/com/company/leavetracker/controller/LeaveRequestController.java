@@ -25,13 +25,15 @@ public class LeaveRequestController {
         this.service = service;
     }
 
-    // Sample 1 of 5: GET /api/leave-requests?status=PENDING&page=0&size=10
+    // Sample 1 of 5: GET /api/leave-requests?status=PENDING&employeeName=ali&page=0&size=10
+    // Day 6: added optional employeeName search
     @GetMapping
     public Page<LeaveRequestResponseDto> getAll(
             @RequestParam(required = false) LeaveStatus status,
+            @RequestParam(required = false) String employeeName,
             @PageableDefault(size = 10) Pageable pageable
     ) {
-        return service.getAll(status, pageable);
+        return service.search(status, employeeName, pageable);
     }
 
     // THIS IS DAY3 TASKS
@@ -57,15 +59,6 @@ public class LeaveRequestController {
     @PatchMapping("/{id}/reject")
     public LeaveRequestResponseDto reject(@PathVariable Long id) {
         return service.reject(id);
-    }   
-}
-
-@GetMapping
-    public Page<LeaveRequestResponseDto> search(
-            @RequestParam(required = false) LeaveStatus status,
-            @RequestParam(required = false) String employeeName,
-            @PageableDefault(size = 10) Pageable pageable
-    ) {
-        return service.search(status, employeeName, pageable);
     }
+}
 
