@@ -26,9 +26,11 @@ const STATUS_TABS = [
 
 const status = ref(null)
 const page = ref(1)
+const employeeName = ref('')
 const actionError = ref('')
 const pendingIds = ref(new Set())
 const banner = ref(route.query.created ? 'leave.list.toastCreated' : '')
+let searchTimer
 
 // Detail panel state (keeps the "detail" flow inside the list screen)
 const selected = ref(null)
@@ -38,6 +40,7 @@ const detailError = ref('')
 const isFirstPage = computed(() => page.value <= 1)
 const isLastPage = computed(() => page.value >= (totalPages.value || 1))
 const emptyMessageKey = computed(() => {
+  if (employeeName.value.trim()) return 'leave.list.noResults'
   const messages = {
     PENDING: 'leave.list.emptyPending',
     APPROVED: 'leave.list.emptyApproved',
@@ -49,7 +52,12 @@ const emptyMessageKey = computed(() => {
 function load() {
   // Backend pages are 0-based; the UI tracks 1-based pages.
   store
-    .fetchRequests({ status: status.value, page: page.value - 1, size: PAGE_SIZE })
+    .fetchRequests({
+      status: status.value,
+      employeeName: employeeName.value.trim() || undefined,
+      page: page.value - 1,
+      size: PAGE_SIZE,
+    })
     .catch(() => {
       /* error is exposed through store.error */
     })
@@ -64,6 +72,21 @@ function selectTab(value) {
 function goPage(next) {
   if (next < 1 || next > (totalPages.value || 1)) return
   page.value = next
+}
+
+function onSearchInput() {
+  clearTimeout(searchTimer)
+  searchTimer = setTimeout(() => {
+    if (page.value === 1) load()
+    else page.value = 1 // watcher triggers load
+  }, 300)
+}
+
+function clearSearch() {
+  clearTimeout(searchTimer)
+  employeeName.value = ''
+  if (page.value === 1) load()
+  else page.value = 1 // watcher triggers load
 }
 
 async function decide(item, nextStatus) {
@@ -154,20 +177,42 @@ onMounted(() => {
     <p v-if="banner" class="banner" role="status">{{ $t(banner) }}</p>
     <p v-if="actionError" class="banner banner-error" role="alert">{{ $t(actionError) }}</p>
 
-    <nav class="tabs" role="tablist" :aria-label="$t('leave.list.filterLabel')">
-      <button
-        v-for="tab in STATUS_TABS"
-        :key="tab.value || 'all'"
-        type="button"
-        role="tab"
-        class="tab"
-        :class="{ active: status === tab.value }"
-        :aria-selected="status === tab.value"
-        @click="selectTab(tab.value)"
-      >
-        {{ $t(tab.labelKey) }}
-      </button>
-    </nav>
+    <div class="toolbar">
+      <nav class="tabs" role="tablist" :aria-label="$t('leave.list.filterLabel')">
+        <button
+          v-for="tab in STATUS_TABS"
+          :key="tab.value || 'all'"
+          type="button"
+          role="tab"
+          class="tab"
+          :class="{ active: status === tab.value }"
+          :aria-selected="status === tab.value"
+          @click="selectTab(tab.value)"
+        >
+          {{ $t(tab.labelKey) }}
+        </button>
+      </nav>
+
+      <div class="search">
+        <label class="sr-only" for="employee-search">{{ $t('leave.list.searchLabel') }}</label>
+        <input
+          id="employee-search"
+          v-model="employeeName"
+          class="search-input"
+          type="search"
+          :placeholder="$t('leave.list.searchPlaceholder')"
+          @input="onSearchInput"
+        />
+        <button
+          v-if="employeeName"
+          type="button"
+          class="btn-ghost btn-clear"
+          @click="clearSearch"
+        >
+          {{ $t('leave.list.clear') }}
+        </button>
+      </div>
+    </div>
 
     <div class="panel" aria-live="polite">
       <p v-if="loading" class="state">{{ $t('leave.list.loading') }}</p>
@@ -178,8 +223,9 @@ onMounted(() => {
       </div>
 
       <div v-else-if="requests.length === 0" class="state">
-        <p>{{ $t(emptyMessageKey) }}</p>
-        <RouterLink to="/leave/new" class="link">{{ $t('leave.list.emptyCta') }}</RouterLink>
+        <p>{{ $t(emptyMessageKey, { query: employeeName.trim() }) }}</p>
+        <RouterLink v-if="!employeeName.trim()" to="/leave/new" class="link">{{ $t('leave.list.emptyCta') }}</RouterLink>
+        <button v-else type="button" class="btn-ghost" @click="clearSearch">{{ $t('leave.list.clear') }}</button>
       </div>
 
       <table v-else class="requests">
@@ -198,7 +244,10 @@ onMounted(() => {
             v-for="item in requests"
             :key="item.id"
             class="row"
-            :class="{ 'row-selected': selected?.id === item.id }"
+            :class="{
+              'row-selected': selected?.id === item.id,
+              'row-pending': item.status === 'PENDING',
+            }"
             tabindex="0"
             @click="openDetail(item)"
             @keydown.enter="openDetail(item)"
@@ -361,11 +410,45 @@ h1 {
   letter-spacing: -0.01em;
 }
 
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+
 .tabs {
   display: flex;
   gap: 1.25rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 1rem;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+}
+
+.search-input {
+  font: inherit;
+  min-width: 240px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-clear {
+  padding: 0.45rem 0.75rem;
 }
 
 .tab {
@@ -547,8 +630,21 @@ button:disabled {
   cursor: pointer;
 }
 
+/* Subtle highlight for requests still waiting on an Approve/Reject decision. */
+.row-pending {
+  background: #fbf4e3;
+}
+
+.row-pending td:first-child {
+  box-shadow: inset 3px 0 0 #d9b45b;
+}
+
 .row:hover {
   background: #f3f1ea;
+}
+
+.row-pending:hover {
+  background: #f6ecd2;
 }
 
 .row-selected td {

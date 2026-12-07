@@ -53,16 +53,18 @@ export function isConflictError(error: unknown): boolean {
   return (err?.response?.status ?? err?.status) === 409;
 }
 
-/** GET /api/leave-requests?status=&page=&size= */
+/** GET /api/leave-requests?status=&employeeName=&page=&size= */
 export async function getLeaveRequests(
   params: ListLeaveRequestsParams = {},
 ): Promise<LeaveRequestPage> {
-  const { status, page = 0, size = 10 } = params;
+  const { status, employeeName, page = 0, size = 10 } = params;
+  const trimmedName = employeeName?.trim();
   const { data } = await apiClient.get<SpringPage<LeaveRequest>>(
     "/leave-requests",
     {
       params: {
         ...(status ? { status } : {}),
+        ...(trimmedName ? { employeeName: trimmedName } : {}),
         page,
         size,
       },

@@ -36,6 +36,7 @@ export interface LeaveRequestPage {
 
 export interface ListLeaveRequestsParams {
   status?: LeaveStatus;
+  employeeName?: string;
   page?: number;
   size?: number;
 }
