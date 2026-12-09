@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import AppIcon from '../../../components/AppIcon.vue'
+import ConfirmModal from '../../../components/ConfirmModal.vue'
 import { useLeaveRequestStore } from '../../../stores/leaveRequestStore'
 import {
   LEAVE_STATUS_LABEL_KEYS,
@@ -30,6 +31,7 @@ const page = ref(1)
 const employeeName = ref('')
 const actionError = ref('')
 const pendingIds = ref(new Set())
+const rejectTarget = ref(null)
 const banner = ref(route.query.created ? 'leave.list.toastCreated' : '')
 let searchTimer
 
@@ -111,6 +113,23 @@ function isBusy(id) {
   return pendingIds.value.has(id)
 }
 
+function openRejectModal(item) {
+  if (!item || isBusy(item.id)) return
+  rejectTarget.value = item
+}
+
+function closeRejectModal() {
+  if (rejectTarget.value && isBusy(rejectTarget.value.id)) return
+  rejectTarget.value = null
+}
+
+async function confirmReject() {
+  const item = rejectTarget.value
+  if (!item || isBusy(item.id)) return
+  await decide(item, 'REJECTED')
+  rejectTarget.value = null
+}
+
 function formatRange(item) {
   return `${item.startDate} - ${item.endDate}`
 }
@@ -134,6 +153,7 @@ let detailLoadId = 0
 
 async function loadSelected(id) {
   const loadId = ++detailLoadId
+  rejectTarget.value = null
   selected.value = null
   detailError.value = ''
 
@@ -242,7 +262,7 @@ onMounted(() => {
               type="button"
               class="btn-reject"
               :disabled="isBusy(selected.id)"
-              @click="decide(selected, 'REJECTED')"
+              @click="openRejectModal(selected)"
             >
               <AppIcon :name="isBusy(selected.id) ? 'refresh' : 'x'" :size="14" :class="{ spin: isBusy(selected.id) }" />
               <span>{{ isBusy(selected.id) ? $t('leave.list.processing') : $t('leave.list.reject') }}</span>
@@ -388,7 +408,7 @@ onMounted(() => {
                   type="button"
                   class="btn-reject"
                   :disabled="isBusy(item.id)"
-                  @click.stop="decide(item, 'REJECTED')"
+                  @click.stop="openRejectModal(item)"
                 >
                   <AppIcon :name="isBusy(item.id) ? 'refresh' : 'x'" :size="14" :class="{ spin: isBusy(item.id) }" />
                   <span>{{ isBusy(item.id) ? $t('leave.list.processing') : $t('leave.list.reject') }}</span>
@@ -419,6 +439,19 @@ onMounted(() => {
     </footer>
 
     </template>
+
+    <ConfirmModal
+      :open="Boolean(rejectTarget)"
+      :title="$t('leave.list.rejectTitle')"
+      :message="rejectTarget ? $t('leave.list.rejectConfirm', { name: rejectTarget.employeeName }) : ''"
+      :confirm-label="$t('leave.list.reject')"
+      :cancel-label="$t('leave.list.cancel')"
+      :loading-label="$t('leave.list.processing')"
+      :loading="Boolean(rejectTarget && isBusy(rejectTarget.id))"
+      variant="danger"
+      @confirm="confirmReject"
+      @cancel="closeRejectModal"
+    />
   </section>
 </template>
 
