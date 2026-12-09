@@ -22,11 +22,10 @@ public class LeaveRequestService {
     public LeaveRequestService(LeaveRequestRepository repository) {
         this.repository = repository;
     }
-// because of the @Transactional(readOnly = true) at the class level, we need to override it for methods that modify data (create, approve, reject). So we will add @Transactional on those methods.
 
     // Sample 1 of 5: List leave requests (with optional status filter & pagination)
     @Transactional
-    public Page<LeaveRequestResponseDto> getAll(LeaveStatus status, Pageable pageable) {
+    public Page<LeaveRequestResponseDto> search(LeaveStatus status, Pageable pageable) {
         Page<LeaveRequest> page = (status != null)
                 ? repository.findByStatus(status, pageable)
                 : repository.findAll(pageable);
@@ -34,7 +33,6 @@ public class LeaveRequestService {
     }
 
     // TODO (2 of 5): getById(Long id)
-    @Transactional
     public LeaveRequestResponseDto getById(Long id) {
         LeaveRequest leaveRequest = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Leave request not found with id: " + id));
