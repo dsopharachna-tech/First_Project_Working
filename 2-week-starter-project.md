@@ -28,7 +28,7 @@ services:
       POSTGRES_USER: dev
       POSTGRES_PASSWORD: dev
     ports:
-      - "5432:5432"
+      - "5435:5435"
 ```
 
 Let Hibernate/JPA manage or map the table (`spring.jpa.hibernate.ddl-auto=update` for local dev), or run the SQL below directly in Postgres:
