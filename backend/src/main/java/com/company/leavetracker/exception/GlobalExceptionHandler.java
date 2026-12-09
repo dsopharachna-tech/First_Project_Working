@@ -15,7 +15,7 @@ import java.util.Map;
     @RestControllerAdvice
     public class GlobalExceptionHandler {
 
-        @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     @ResponseStatus(HttpStatus.METHOD_NOT_ALLOWED)
     public ErrorResponse handleMethodNotSupported(HttpRequestMethodNotSupportedException ex) {
         return new ErrorResponse(ex.getMessage(), Map.of());
@@ -58,7 +58,7 @@ import java.util.Map;
     @ExceptionHandler(InvalidDateRangeException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse handleInvalidDateRangeException(InvalidDateRangeException ex) {
-        return new ErrorResponse(ex.getMessage(), Map.of());
+        return new ErrorResponse("Validation failed", Map.of("endDate", ex.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)
