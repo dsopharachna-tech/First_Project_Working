@@ -23,23 +23,12 @@ public class LeaveRequestService {
         this.repository = repository;
     }
 
-    // Sample 1 of 5: List leave requests (with optional status filter & pagination)
-    @Transactional
-    public Page<LeaveRequestResponseDto> search(LeaveStatus status, Pageable pageable) {
-        Page<LeaveRequest> page = (status != null)
-                ? repository.findByStatus(status, pageable)
-                : repository.findAll(pageable);
-        return page.map(LeaveRequestResponseDto::from);
-    }
-
-    // TODO (2 of 5): getById(Long id)
     public LeaveRequestResponseDto getById(Long id) {
         LeaveRequest leaveRequest = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Leave request not found with id: " + id));
         return LeaveRequestResponseDto.from(leaveRequest);
     }
 
-    // TODO (3 of 5): create(CreateLeaveRequestDto dto)
     @Transactional
     public LeaveRequestResponseDto create(CreateLeaveRequestDto dto) {
         if (dto.getStartDate().isAfter(dto.getEndDate())) {
@@ -56,7 +45,6 @@ public class LeaveRequestService {
         return LeaveRequestResponseDto.from(saved);
     }
 
-    // TODO (4 of 5): approve(Long id)
     @Transactional
     public LeaveRequestResponseDto approve(Long id) {
         LeaveRequest leaveRequest = repository.findById(id)
@@ -69,7 +57,6 @@ public class LeaveRequestService {
         return LeaveRequestResponseDto.from(leaveRequest);
     }
 
-    // TODO (5 of 5): reject(Long id)
     @Transactional
     public LeaveRequestResponseDto reject(Long id) {
         LeaveRequest leaveRequest = repository.findById(id)
@@ -82,9 +69,6 @@ public class LeaveRequestService {
         return LeaveRequestResponseDto.from(leaveRequest);
     }
 
-
-
-    // Day 6: list with optional status filter + employeeName search
     public Page<LeaveRequestResponseDto> search(LeaveStatus status, String employeeName, Pageable pageable) {
         boolean hasName = employeeName != null && !employeeName.isBlank();
         Page<LeaveRequest> page;

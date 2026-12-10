@@ -2,7 +2,6 @@
 import { reactive, ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import AppIcon from '../../../components/AppIcon.vue'
 import { useLeaveRequestStore } from '../../../store/modules/LeaveRequestModule'
 import {
   LEAVE_TYPES,
