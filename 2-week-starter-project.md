@@ -134,8 +134,7 @@ CREATE TABLE leave_requests (
   - Add pagination controls (Previous / Next) and a search box to filter by `employeeName`.
   - Add a confirmation modal before rejecting a request.
 - **Day 7 — Backend & Frontend Tests:**
-  - Write JUnit 5 + Mockito unit tests for `LeaveRequestService` (happy path, invalid date range, approving an already-rejected request).
-  - Write Vitest tests for the Vuex store module or key Vue components/validation.
+  -j
 - **Day 8 — Documentation & Open PR:**
   - Update `README.md` with any new endpoints/instructions, clean up code/console logs, and open a Pull Request.
 - **Days 9–10 — Code Review & Final Demo:**

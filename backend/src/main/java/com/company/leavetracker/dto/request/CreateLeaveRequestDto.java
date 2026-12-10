@@ -7,7 +7,6 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
-// Sample request DTO for POST /api/leave-requests (TODO: wire into Controller & Service)
 public class CreateLeaveRequestDto {
 
     @NotBlank(message = "Employee name is required")

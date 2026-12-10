@@ -15,7 +15,6 @@ onMounted(() => {
   <section class="dashboard">
     <div class="toolbar">
       <h2>Leave Requests</h2>
-      <!-- TODO: Add "+ New Request" link to /new and status filter tabs (All, Pending, Approved, Rejected) -->
     </div>
 
     <p v-if="loading">Loading leave requests...</p>
@@ -30,7 +29,6 @@ onMounted(() => {
           <th>Dates</th>
           <th>Reason</th>
           <th>Status</th>
-          <!-- TODO: Add Actions column (Approve / Reject) -->
         </tr>
       </thead>
       <tbody>

@@ -48,15 +48,45 @@ npm run dev
 
 ## API Endpoints
 
-| Method | URL                              | What it does                        |
-| ------ | -------------------------------- | ----------------------------------- |
-| GET    | /api/leave-requests              | List (filter: status, employeeName) |
-| GET    | /api/leave-requests/{id}         | Get one                             |
-| POST   | /api/leave-requests              | Create                              |
-| PATCH  | /api/leave-requests/{id}/approve | Approve                             |
-| PATCH  | /api/leave-requests/{id}/reject  | Reject                              |
+| Method | URL | What it does |
+| ------ | --- | ------------ |
+| GET | `/api/health` | Check backend health |
+| GET | `/api/leave-requests` | List requests with optional `status`, `employeeName`, `page`, and `size` filters |
+| GET | `/api/leave-requests/{id}` | Get one request |
+| POST | `/api/leave-requests` | Create a request with status `PENDING` |
+| PATCH | `/api/leave-requests/{id}/approve` | Approve a `PENDING` request |
+| PATCH | `/api/leave-requests/{id}/reject` | Reject a `PENDING` request |
+
+### Leave request filters
+
+```text
+GET /api/leave-requests?status=PENDING&employeeName=ali&page=0&size=10
+```
+
+- `status`: `PENDING`, `APPROVED`, or `REJECTED`
+- `employeeName`: case-insensitive partial match
+- `page`: zero-based page index (default `0`)
+- `size`: page size (default `10`)
+
+### Create a leave request
+
+```bash
+curl -X POST http://localhost:8080/api/leave-requests ^
+  -H "Content-Type: application/json" ^
+  -d "{\"employeeName\":\"Ali\",\"leaveType\":\"ANNUAL\",\"startDate\":\"2026-12-20\",\"endDate\":\"2026-12-22\",\"reason\":\"Family trip\"}"
+```
+
+The request body requires `employeeName`, `leaveType`, `startDate`, `endDate`, and `reason`. Leave types are `ANNUAL`, `SICK`, or `PERSONAL`.
 
 ## Run tests
 
+```bash
 cd backend
 mvn test
+```
+
+```bash
+cd frontend
+npm test
+npm run build
+```

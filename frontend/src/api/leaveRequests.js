@@ -2,10 +2,11 @@ import apiClient from './client'
 
 export const leaveRequestsApi = {
   // GET list (with optional status filter & pagination)
-  getAll({ status, page = 0, size = 10 } = {}) {
+  getAll({ status, employeeName, page = 0, size = 10 } = {}) {
     return apiClient.get('/leave-requests', {
       params: {
         ...(status ? { status } : {}),
+        ...(employeeName ? { employeeName } : {}),
         page,
         size
       }
