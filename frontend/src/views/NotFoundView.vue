@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import AppIcon from '../components/AppIcon.vue'
 
 const props = defineProps({
   /**
@@ -38,59 +39,110 @@ const messageKey = computed(() => {
 
 <template>
   <section class="not-found">
-    <p class="code" aria-hidden="true">404</p>
-    <h1>{{ $t(titleKey, titleParams) }}</h1>
-    <p class="message">{{ $t(messageKey) }}</p>
-    <RouterLink to="/leave/leave-list" class="btn">
-      {{ $t('notFound.back') }}
-    </RouterLink>
+    <div class="panel">
+      <p class="code" aria-hidden="true">404</p>
+      <h1>{{ $t(titleKey, titleParams) }}</h1>
+      <p class="message">{{ $t(messageKey) }}</p>
+      <RouterLink to="/leave/leave-list" class="btn-primary">
+        <AppIcon name="arrow-left" :size="16" />
+        <span>{{ $t('notFound.back') }}</span>
+      </RouterLink>
+    </div>
   </section>
 </template>
 
 <style scoped>
 .not-found {
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --paper: #ffffff;
+  --rule: #e5e7eb;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+}
+
+.panel {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 5rem 1.5rem;
-  color: var(--ink, #1d2320);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 3.5rem 2rem;
 }
 
 .code {
   margin: 0;
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
   font-size: 4rem;
+  font-weight: 700;
   line-height: 1;
-  color: #2f5d50;
-  opacity: 0.35;
+  letter-spacing: -0.04em;
+  color: var(--accent);
 }
 
 h1 {
-  margin: 0.5rem 0 0;
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
-  font-size: 1.6rem;
-  font-weight: 500;
+  margin: 0.75rem 0 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
 }
 
 .message {
-  margin: 0.75rem 0 1.5rem;
-  max-width: 32rem;
-  color: #6b716d;
+  margin: 0.65rem 0 1.75rem;
+  max-width: 30rem;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
-.btn {
+.btn-primary {
   font: inherit;
-  border: 1px solid #2f5d50;
-  border-radius: 4px;
-  padding: 0.5rem 1rem;
-  background: #2f5d50;
-  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  padding: 0.55rem 1.1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.btn:focus-visible {
-  outline: 2px solid #2f5d50;
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .not-found {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .panel {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .code {
+    font-size: 3.25rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
 }
 </style>
